@@ -324,11 +324,9 @@ fn render_log(job: &TextJob) -> String {
     None
   };
 
-  let mut downgrade_str_option = None;
-  if let Some(target_password_grade) = job.target_grade {
-    let target_password_grade_cn = target_password_grade.short_name();
-    downgrade_str_option = Some(target_password_grade_cn);
-  }
+  let downgrade_str_option = job
+    .target_grade
+    .map_or(None, |grade| Some(grade.short_name()));
 
   match convert_flag_str_option {
     Some(convert_flag_str) => {
@@ -357,7 +355,7 @@ fn render_log(job: &TextJob) -> String {
     }
   }
 
-  // 转储 / 金手指 / 数据文本三条说明（文本文件那条在上方，由 4 分支单独处理）
+  // 密码文本、内存转储、金手指、密码数据
   let options = export_options_text(job);
 
   for note in output_notes(
@@ -378,6 +376,7 @@ fn render_log(job: &TextJob) -> String {
 fn export_options_text(job: &TextJob) -> ExportOptions {
   ExportOptions {
     grade: job.target_grade.unwrap_or(job.src_grade),
+    // 单独由本页处理，因此是None
     text_version: None,
     export_dump: job.export_dump,
     cheat_region: job.cheat.map(|(_, region)| region),

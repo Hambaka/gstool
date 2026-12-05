@@ -245,34 +245,11 @@ fn render_log(job: &DumpJob) -> String {
     "{result_index}. 输入的源文件为{source_password_grade_cn}级别的密码内存转储文件。"
   );
 
-  let mut downgrade_str_option = None;
-  if let Some(target_password_grade) = job.target_grade {
-    result_index += 1;
-    let target_password_grade_cn = target_password_grade.short_name();
-    downgrade_str_option = Some(target_password_grade_cn);
-    let _ = writeln!(
-      &mut log,
-      "{result_index}. 已生成降级为{target_password_grade_cn}级别的“密码内存转储.dmp”文件。"
-    );
-  }
+  let downgrade_str_option = job
+    .target_grade
+    .map_or(None, |grade| Some(grade.short_name()));
 
-  if let Some(password_version) = job.text_version {
-    result_index += 1;
-    let password_version_cn = password_version.name();
-    if let Some(target_password_grade_cn) = downgrade_str_option {
-      let _ = writeln!(
-        &mut log,
-        "{result_index}. 已生成降级为{target_password_grade_cn}级别的{password_version_cn}版“密码文本.txt”文件。"
-      );
-    } else {
-      let _ = writeln!(
-        &mut log,
-        "{result_index}. 已生成与源文件同级的{source_password_grade_cn}级别的{password_version_cn}版“密码文本.txt”文件。"
-      );
-    }
-  }
-
-  // 金手指 / 数据文本两条说明（转储与文本两条在上方，另外本子页转储文件的展示顺序在文本之前）
+  // 密码文本、内存转储、金手指、密码数据
   let options = export_options_dump(job);
 
   for note in output_notes(
@@ -294,7 +271,11 @@ fn export_options_dump(job: &DumpJob) -> ExportOptions {
   ExportOptions {
     grade: job.target_grade.unwrap_or(job.src_grade),
     text_version: job.text_version,
-    export_dump: false,
+    export_dump: if job.target_grade.is_some() {
+      true
+    } else {
+      false
+    },
     cheat_region: job.cheat.map(|(_, region)| region),
     export_data_text: job.data_sheet.is_some(),
   }

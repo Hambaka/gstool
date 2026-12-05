@@ -245,12 +245,12 @@ fn render_log(job: &ExportJob) -> String {
   if job.export_all_saves {
     let _ = writeln!(
       &mut log,
-      "{result_index}. 已勾选“导出所有存档”，导出包含未通关存档在内的所有存档的数据。"
+      "{result_index}. 已勾选“导出全部存档”，导出包含未通关存档在内的所有存档的数据。"
     );
   } else {
     let _ = writeln!(
       &mut log,
-      "{result_index}. 未勾选“导出所有存档”，仅导出通关存档的数据。"
+      "{result_index}. 未勾选“导出全部存档”，仅导出通关存档的数据。"
     );
   }
 

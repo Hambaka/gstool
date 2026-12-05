@@ -115,25 +115,29 @@ pub fn output_notes(options: ExportOptions, subject: Subject) -> Vec<String> {
       source_grade,
       target_grade,
     } => {
-      let grade_prefix = match target_grade {
-        Some(t) => format!("降级为{t}级别"),
-        None => format!("与源文件同级的{source_grade}级别"),
-      };
+      let grade_prefix = target_grade.map_or_else(
+        || format!("与源文件同级的{source_grade}级别"),
+        |x| format!("降级为{x}级别"),
+      );
+
       if let Some(text_version) = options.text_version {
         notes.push(format!(
-          "已生成{grade_prefix}{}版的“密码文本.txt”文件。",
+          "已生成{grade_prefix}的{}版“密码文本.txt”文件。",
           text_version.name()
         ));
       }
+
       if options.export_dump {
-        notes.push(format!("已生成{grade_prefix}“密码内存转储.dmp”文件。"));
+        notes.push(format!("已生成{grade_prefix}的“密码内存转储.dmp”文件。"));
       }
+
       if let Some(region) = options.cheat_region {
         notes.push(format!(
           "已生成{grade_prefix}的、适用于{}版《黄金太阳 失落的时代》的“密码金手指.txt”文件。",
           region.short_name()
         ));
       }
+
       if options.export_data_text {
         notes.push(format!("已生成{grade_prefix}“密码数据.txt”文件"));
       }
