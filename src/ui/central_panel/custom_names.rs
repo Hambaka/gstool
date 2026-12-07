@@ -226,9 +226,15 @@ pub fn show_log(ui: &mut Ui, state: &CustomNameState, cache: &mut KeyboardCache)
       && (single_line.chars().count() == 4 || single_line.chars().count() == 3)
     {
       let parts = single_line.split('：').collect::<Vec<_>>();
-      let label = parts.first().unwrap().to_string();
+
+      let (label, index) = if single_line.contains("：：") {
+        ("：".to_owned(), 2)
+      } else {
+        (parts.first().unwrap().to_string(), 1)
+      };
+
       let chars = parts
-        .get(1)
+        .get(index)
         .map(|s| {
           s.chars()
             .filter_map(|c| base_character_code(c).map(|idx| (c, idx)))
