@@ -347,7 +347,10 @@ impl CustomNameState {
     );
     write_named_bytes(&output_dir, &file_name, &output_bytes).map_err(|error| error.to_string())?;
 
-    self.push_toast(ToastKind::Success, format!("已生成：{file_name}"));
+    self.push_toast(
+      ToastKind::Success,
+      format!("已生成：{}", output_dir.join(file_name).to_string_lossy()),
+    );
 
     Ok(())
   }
