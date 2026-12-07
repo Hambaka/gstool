@@ -5,11 +5,7 @@ use std::path::Path;
 
 use crate::MAIN_DIR;
 
-// 公测版名称（待调整）
-// 黄金太阳 - 开启的封印 (公测版) (20241208) (简) [余晖汉化组]
-// 正式版v1.0名称（待调整）
-// 黄金太阳 - 开启的封印 (v1.0) (20261208) (简) [余晖汉化组]
-const LATEST_CHS_FILE_STEM: &str = "黄金太阳 - 开启的封印 (2024新汉化公测版)";
+const LATEST_CHS_FILE_STEM: &str = "黄金太阳 - 开启的封印 (v1.0) (20261208) (简) [余晖汉化组]";
 const JPN_ROM_CRC32: u32 = 0xFB96D9DE;
 
 pub fn run(level: i32) {
@@ -193,6 +189,8 @@ fn get_non_jpn_rom_info(file_stem: &str) -> &'static str {
       "黄金太阳 - 开启的封印 (简) (润色美化版) [冷血无情Keroro]"
     }
     "CHS_CM_U_Pre" => "黄金太阳 - 开启的封印 (简) (美版汉化预览版) [冷血无情Keroro]",
+    "CHS_PB" => "黄金太阳 - 开启的封印 (公测版) (20241208) (简) [余晖汉化组]",
+    "CHS_v1.0_Pre" => "黄金太阳 - 开启的封印 (v1.0预览版) (简) [余晖汉化组]",
     // Fan translation - Other languages
     "POL" => "黄金太阳 - 开启的封印 (波兰文) [Rykuzushi]",
     "KOR_A1" => "黄金太阳 - 开启的封印 (韩) (A1) [pjs0493]",
