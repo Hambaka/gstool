@@ -50,6 +50,16 @@ jobs:
         rustup update
 
     # Linux only
+    - name: Update (linux)
+      if: contains(matrix.TARGET, 'linux')
+      run: sudo apt-get update
+
+    # Linux only
+    - name: Upgrade (linux)
+      if: contains(matrix.TARGET, 'linux')
+      run: sudo apt-get upgrade -y
+
+    # Linux only
     - name: Install necessary dependencies for linux
       if: contains(matrix.TARGET, 'linux')
       run: sudo apt-get install -y libclang-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev
