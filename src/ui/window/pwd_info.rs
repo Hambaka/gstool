@@ -109,6 +109,20 @@ pub fn show_pwd_info_window(
                 "能力状态属性",
               );
             });
+
+            Label::new(
+              RichText::new(format!(
+                "1. 不装备任何物品\n2. 没有附身任何精灵\n3. {}乘上角色默认职业的各属性倍率",
+                match preview.stats_mode {
+                  PreviewModeEnum::Main => "不",
+                  PreviewModeEnum::Alt => "",
+                }
+              ))
+              .weak(),
+            )
+            .selectable(false)
+            .ui(ui);
+
             ui.add_space(8.0);
             ui.columns_const(|columns: &mut [egui::Ui; 5]| {
               for (col, name) in
